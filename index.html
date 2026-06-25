@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitras Web Studio — Websites that work</title>
+<style>
+  :root{
+    --ink:#16201c;
+    --paper:#f6f4ee;
+    --accent:#1f5e4c;
+    --accent-soft:#dce9e2;
+    --line:#dcd8cb;
+    --rule:#c7c2b2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter','Segoe UI',Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+  }
+  a{color:inherit;}
+
+  /* ---- NAV ---- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:'Georgia',serif;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  .brand span{color:var(--accent);}
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+  }
+  nav a{
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0;
+    height:2px;
+    background:var(--accent);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .menu-toggle{display:none;}
+
+  /* ---- HERO ---- */
+  .hero{
+    max-width:1080px;
+    margin:0 auto;
+    padding:90px 28px 110px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:50px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Georgia',serif;
+    font-size:46px;
+    line-height:1.15;
+    margin-bottom:20px;
+    max-width:520px;
+  }
+  .hero p{
+    font-size:16px;
+    color:#3f4a45;
+    max-width:440px;
+    margin-bottom:28px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    padding:13px 26px;
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+    letter-spacing:0.3px;
+    border-radius:2px;
+  }
+  .btn:hover{background:#16493a;}
+  .hero-panel{
+    background:var(--ink);
+    border-radius:4px;
+    padding:30px;
+    color:#f6f4ee;
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    line-height:1.9;
+  }
+  .hero-panel .line{display:flex;gap:10px;margin-bottom:4px;}
+  .hero-panel .dim{color:#8a9a92;}
+  .hero-panel .ok{color:#7fd9ae;}
+
+  /* ---- SECTION SHELL ---- */
+  section{
+    max-width:1080px;
+    margin:0 auto;
+    padding:90px 28px;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .section-head h2{
+    font-family:'Georgia',serif;
+    font-size:30px;
+  }
+  .section-head .count{
+    font-size:13px;
+    color:#7a7a6e;
+    letter-spacing:0.3px;
+  }
+
+  /* ---- SERVICES ---- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service{
+    background:var(--paper);
+    padding:32px;
+  }
+  .service h3{
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .service p{
+    font-size:14.5px;
+    color:#4a5550;
+  }
+  .service .price{
+    margin-top:16px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--accent);
+  }
+
+  /* ---- WORK ---- */
+  .work-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .work-item{
+    display:grid;
+    grid-template-columns:90px 1fr auto;
+    gap:24px;
+    align-items:center;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .work-item:first-child{border-top:1px solid var(--line);}
+  .work-item .year{
+    font-size:13px;
+    color:#8a8a7c;
+    font-family:'Courier New',monospace;
+  }
+  .work-item h4{font-size:16px;margin-bottom:4px;}
+  .work-item .desc{font-size:13.5px;color:#5a655f;}
+  .work-item .type{
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:5px 10px;
+    border-radius:2px;
+    white-space:nowrap;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .contact-info dl{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:14px 16px;
+    font-size:15px;
+  }
+  .contact-info dt{color:#8a8a7c;font-size:13px;text-transform:uppercase;letter-spacing:0.3px;padding-top:2px;}
+  .contact-info dd{font-weight:600;}
+  .contact-note{
+    background:var(--accent-soft);
+    padding:24px;
+    border-radius:4px;
+    font-size:14.5px;
+    color:#1c3d32;
+  }
+
+  footer{
+    text-align:center;
+    padding:34px 28px;
+    font-size:13px;
+    color:#8a8a7c;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:50px;}
+    .hero h1{font-size:34px;}
+    nav ul{gap:18px;}
+    .services-grid{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr;gap:36px;}
+    .work-item{grid-template-columns:1fr;gap:6px;text-align:left;}
+    .work-item .type{justify-self:start;}
+  }
+  a:focus-visible, .btn:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Mitras <span>Web Studio</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="home" style="border-top:none;">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Websites for small businesses</div>
+      <h1>A website that loads fast and says exactly what you do.</h1>
+      <p>Built clean, built once, and handed over — no monthly software fee, no template look. Just a page that works on every phone and every screen.</p>
+      <a href="#contact" class="btn">Get a quote</a>
+    </div>
+    <div class="hero-panel">
+      <div class="line"><span class="dim">$</span><span>build static-site</span></div>
+      <div class="line"><span class="dim">→</span><span>writing pages...</span></div>
+      <div class="line"><span class="dim">→</span><span>optimizing images...</span></div>
+      <div class="line"><span class="dim">→</span><span class="ok">done in 1 file</span></div>
+      <div class="line"><span class="dim">$</span><span>open on phone</span></div>
+      <div class="line"><span class="dim">→</span><span class="ok">loads instantly</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <h2>Services</h2>
+    <span class="count">2 ways to go live</span>
+  </div>
+  <div class="services-grid">
+    <div class="service">
+      <h3>Static website</h3>
+      <p>One page, your content, your contact details. Built for businesses that want to be found online and look established — no logins, no database, nothing to maintain.</p>
+      <div class="price">Fixed price · delivered in days</div>
+    </div>
+    <div class="service">
+      <h3>Dynamic web app</h3>
+      <p>For businesses that take orders, bookings, or payments online. Includes accounts, a working backend, and integration with payment gateways.</p>
+      <div class="price">Scoped by feature · quoted after a call</div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <h2>Recent work</h2>
+    <span class="count">3 projects</span>
+  </div>
+  <div class="work-list">
+    <div class="work-item">
+      <div class="year">2026</div>
+      <div>
+        <h4>Mitras Exim</h4>
+        <div class="desc">Export business site with product lines and inquiry contact.</div>
+      </div>
+      <div class="type">Static</div>
+    </div>
+    <div class="work-item">
+      <div class="year">2026</div>
+      <div>
+        <h4>Function Cart</h4>
+        <div class="desc">Marketplace connecting customers with service providers, with payments built in.</div>
+      </div>
+      <div class="type">Dynamic</div>
+    </div>
+    <div class="work-item">
+      <div class="year">2026</div>
+      <div>
+        <h4>Client project — in progress</h4>
+        <div class="desc">Dynamic web app with international payment support.</div>
+      </div>
+      <div class="type">Dynamic</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <h2>Contact</h2>
+    <span class="count">Usually replies same day</span>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <dl>
+        <dt>Email</dt>
+        <dd>contact@mitrasexim.com</dd>
+        <dt>Phone</dt>
+        <dd>+91 00000 00000</dd>
+        <dt>Location</dt>
+        <dd>Hosur, Tamil Nadu</dd>
+      </dl>
+    </div>
+    <div class="contact-note">
+      Tell me what your business does and what you want the website to say. I'll send a fixed quote and a delivery date — no back and forth needed before that.
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Mitras Web Studio
+</footer>
+
+<script>
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
